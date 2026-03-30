@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER_LANCERS: KILL_CHAIN_SCENARIOS</title>
+    <style>
+        :root {
+            --neon-purple: #bc13fe;
+            --neon-blue: #00f3ff;
+            --neon-green: #00ff41;
+            --neon-red: #ff3131;
+            --neon-yellow: #f0e64a;
+            --dark-bg: #050505;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e0e0e0;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 100;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 2px solid var(--neon-green);
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.9);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--neon-green);
+            padding-bottom: 10px;
+        }
+
+        h1 { color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); margin: 0; }
+
+        .chain-wrapper {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        .kill-chain {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .phase {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            padding: 10px;
+            border: 1px solid #222;
+            transition: 0.2s;
+        }
+
+        .phase:hover { border-color: var(--neon-blue); }
+        .phase.active { background: var(--neon-green); color: #000; border-color: var(--neon-green); font-weight: bold; }
+
+        .phase-num { font-size: 1.2rem; opacity: 0.6; }
+        .phase-name { font-size: 0.8rem; letter-spacing: 1px; }
+
+        /* Scenario Display */
+        .intel-panel {
+            border: 1px solid var(--neon-blue);
+            background: rgba(0, 243, 255, 0.05);
+            padding: 20px;
+            position: relative;
+        }
+
+        .scenario-box {
+            background: #111;
+            border-left: 4px solid var(--neon-yellow);
+            padding: 15px;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #ccc;
+            text-transform: none; /* Make scenario easier to read */
+        }
+
+        .grid-half {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .label { font-size: 0.7rem; margin-bottom: 5px; display: block; }
+        .attacker-text { color: var(--neon-red); font-size: 0.85rem; text-transform: none;}
+        .defender-text { color: var(--neon-green); font-size: 0.85rem; text-transform: none;}
+        
+        .highlight-y { color: var(--neon-yellow); font-weight: bold; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>[ CYBER_KILL_CHAIN_SIMULATOR ]</h1>
+        <div style="font-size: 0.7rem; color: #555;">ADVERSARY LOGIC & SCENARIO ANALYSIS</div>
+    </header>
+
+    <div class="chain-wrapper">
+        <!-- LEFT NAVIGATION -->
+        <div class="kill-chain">
+            <div class="phase active" onclick="showPhase(0, this)">
+                <span class="phase-num">01</span><span class="phase-name">RECONNAISSANCE</span>
+            </div>
+            <div class="phase" onclick="showPhase(1, this)">
+                <span class="phase-num">02</span><span class="phase-name">WEAPONIZATION</span>
+            </div>
+            <div class="phase" onclick="showPhase(2, this)">
+                <span class="phase-num">03</span><span class="phase-name">DELIVERY</span>
+            </div>
+            <div class="phase" onclick="showPhase(3, this)">
+                <span class="phase-num">04</span><span class="phase-name">EXPLOITATION</span>
+            </div>
+            <div class="phase" onclick="showPhase(4, this)">
+                <span class="phase-num">05</span><span class="phase-name">INSTALLATION</span>
+            </div>
+            <div class="phase" onclick="showPhase(5, this)">
+                <span class="phase-num">06</span><span class="phase-name">COMMAND & CONTROL</span>
+            </div>
+            <div class="phase" onclick="showPhase(6, this)">
+                <span class="phase-num">07</span><span class="phase-name">ACTIONS ON OBJ.</span>
+            </div>
+        </div>
+
+        <!-- RIGHT INTEL -->
+        <div class="intel-panel" id="intel-panel">
+            <h2 id="title-target" style="color: var(--neon-blue); margin-top: 0;">[ 01_RECONNAISSANCE ]</h2>
+            
+            <span class="label" style="color:var(--neon-yellow)">>> FIELD_SCENARIO_VIEW:</span>
+            <div class="scenario-box" id="scenario-target">
+                The attacker identifies a company called "Global-Tech." They go to LinkedIn and find the name of the IT Manager, "John Doe," and notice the company uses "Microsoft 365" based on their public DNS records.
+            </div>
+
+            <div class="grid-half">
+                <div>
+                    <span class="label" style="color:var(--neon-red)">[ ATTACKER_GOAL ]</span>
+                    <div class="attacker-text" id="attacker-target">
+                        Gather email addresses, social media profiles, and software versions to find the "path of least resistance."
+                    </div>
+                </div>
+                <div>
+                    <span class="label" style="color:var(--neon-green)">[ DEFENDER_BREAK ]</span>
+                    <div class="defender-text" id="defender-target">
+                        Limit what employees post publicly. Monitor for unusual IP scanning and "Whois" lookups against your domain.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const data = [
+        {
+            name: "01_RECONNAISSANCE",
+            scenario: "The attacker identifies a company called 'Global-Tech.' They go to LinkedIn and find the name of the IT Manager, 'John Doe,' and notice the company uses 'Microsoft 365' based on their public DNS records.",
+            attacker: "Gather email addresses, social media profiles, and software versions to find the 'path of least resistance.'",
+            defender: "Limit what employees post publicly. Monitor for unusual IP scanning and 'Whois' lookups against your domain."
+        },
+        {
+            name: "02_WEAPONIZATION",
+            scenario: "Now that the attacker knows they use Microsoft 365, they create a fake 'Password Reset' email and a malicious Excel file containing a hidden script (Macro) that will download a virus.",
+            attacker: "Combine an exploit (the script) with a delivery method (the Excel file) into a single 'weapon.'",
+            defender: "This stage is invisible to the defender because it happens on the attacker's own laptop. Intelligence sharing helps here."
+        },
+        {
+            name: "03_DELIVERY",
+            scenario: "The attacker sends the 'Password Reset' email to John Doe, masking the sender address so it looks like it came from 'Microsoft-Security.com'.",
+            attacker: "Getting the weapon to the victim via Email, USB, or a compromised website.",
+            defender: "Use email filters to block suspicious attachments and teach employees not to click on links from unknown senders."
+        },
+        {
+            name: "04_EXPLOITATION",
+            scenario: "John Doe clicks 'Enable Content' in the Excel file. The hidden script runs, exploiting a small vulnerability in how his computer handles Excel macros.",
+            attacker: "The code triggers. The vulnerability is successfully used to run commands on the victim's machine.",
+            defender: "Endpoint protection (Antivirus/EDR) should block the script from running. Keep software patched so the exploit fails."
+        },
+        {
+            name: "05_INSTALLATION",
+            scenario: "The script installs a tiny file called 'backdoor.exe' in a hidden folder. It also adds a entry to the 'Registry' so that every time John Doe reboots his PC, the virus starts up again.",
+            attacker: "Create persistence. Ensure that even if the computer is turned off and on, the attacker stays inside.",
+            defender: "Alert on any new files in 'Startup' folders or unauthorized changes to the System Registry."
+        },
+        {
+            name: "06_COMMAND & CONTROL (C2)",
+            scenario: "The 'backdoor.exe' sends a silent signal every 60 seconds to a server in another country. The attacker sees 'Global-Tech-PC-Connected' and can now type commands to John's computer.",
+            attacker: "Establish a communication channel. This is the 'Remote Control' phase where the hacker takes charge.",
+            defender: "Monitor network traffic for 'beacons' (repeated signals to strange IPs) and block common C2 communication ports."
+        },
+        {
+            name: "07_ACTIONS ON OBJECTIVES",
+            scenario: "The attacker uses John's computer to access the company's financial server. They steal 5,000 customer credit card records and then encrypt the whole server with Ransomware.",
+            attacker: "The final goal: Steal data, destroy systems, or demand money. This is where the damage actually happens.",
+            defender: "Use Data Loss Prevention (DLP) to stop large files from leaving the network and keep offline backups to recover from ransomware."
+        }
+    ];
+
+    function showPhase(index, element) {
+        // Update UI
+        document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+        element.classList.add('active');
+
+        // Update Content
+        const phase = data[index];
+        document.getElementById('title-target').innerText = `[ ${phase.name} ]`;
+        document.getElementById('scenario-target').innerText = phase.scenario;
+        document.getElementById('attacker-target').innerText = phase.attacker;
+        document.getElementById('defender-target').innerText = phase.defender;
+    }
+</script>
+
+</body>
+</html>
